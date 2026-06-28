@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>القائمة الرقمية · Digital Menu</title>
+<meta name="description" content="قائمة طعام رقمية فاخرة — QR Digital Menu Template" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   القائمة الرقمية — قالب جاهز للبيع
+   ➤ كل اللي تحتاج تعدّله موجود في قسم البيانات (DATA) بالأسفل.
+   ➤ لتغيير الألوان: بدّل الثيم من زر الإعدادات أو من متغيّرات :root.
+   ============================================================ */
+:root{
+  /* ====== الثيم الافتراضي (دافئ) — بدّل القيم لتغيير الهوية ====== */
+  --bg1:#2A1D14; --bg2:#1a110b; --glow:#5A3C28;
+  --paper:#FBF5EA; --cream:#F4EBDC;
+  --ink:#2A1D14; --muted:#8A745F;
+  --gold:#C2A06B; --accent:#B65D3C;
+  --line:rgba(74,51,34,.12);
+  --fn:'Tajawal',sans-serif; --serif:'Playfair Display',serif; --script:'Cormorant Garamond',serif;
+}
+/* ثيمات جاهزة — أضف data-theme على <body> */
+body[data-theme="emerald"]{--bg1:#0f2a22;--bg2:#08160f;--glow:#1d4a39;--gold:#C9A24B;--accent:#2E8B6B;}
+body[data-theme="noir"]{--bg1:#16161a;--bg2:#0a0a0c;--glow:#2a2a33;--gold:#C9A24B;--accent:#8a7bb5;--paper:#f5f4f7;--cream:#ecebf0;--ink:#16161a;}
+body[data-theme="rose"]{--bg1:#3a1a23;--bg2:#220e14;--glow:#5e2535;--gold:#E0A85B;--accent:#C25B72;}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;}
+body{
+  font-family:var(--fn);color:var(--cream);
+  background:
+    radial-gradient(120% 70% at 50% -10%,var(--glow) 0%,transparent 55%),
+    linear-gradient(165deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased; padding-bottom:60px;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px;}
+
+/* ===== HERO ===== */
+.hero{text-align:center;padding:46px 18px 26px;position:relative;}
+.logo{width:104px;height:104px;border-radius:50%;background:var(--paper);display:grid;place-items:center;
+  margin:0 auto 18px;font-size:46px;box-shadow:0 18px 44px -14px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);
+  animation:rise .7s cubic-bezier(.22,1,.36,1) both;}
+.hero h1{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--gold);letter-spacing:.5px;animation:rise .7s .1s cubic-bezier(.22,1,.36,1) both;}
+.hero .tag{font-family:var(--script);font-style:italic;font-size:21px;color:var(--cream);opacity:.8;margin-top:4px;animation:rise .7s .2s cubic-bezier(.22,1,.36,1) both;}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;animation:rise .7s .3s cubic-bezier(.22,1,.36,1) both;}
+.hero .meta span{font-size:12px;font-weight:700;color:var(--gold);background:rgba(194,160,107,.12);
+  border:1px solid rgba(194,160,107,.25);padding:6px 13px;border-radius:30px;}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== CATEGORY TABS ===== */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:8px 0 6px;
+  scrollbar-width:none;background:linear-gradient(180deg,var(--bg2) 60%,transparent);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{white-space:nowrap;font-size:14px;font-weight:800;color:var(--cream);opacity:.6;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:10px 16px;border-radius:14px;
+  cursor:pointer;transition:all .25s;}
+.tab.on{opacity:1;color:var(--ink);background:linear-gradient(135deg,var(--gold),#A9854D);border-color:transparent;
+  box-shadow:0 8px 20px -8px rgba(194,160,107,.6);}
+
+/* ===== SECTION ===== */
+.section{margin:26px 0 10px;}
+.section h2{font-family:var(--serif);font-size:24px;color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.section .en{font-family:var(--script);font-style:italic;font-size:15px;color:var(--cream);opacity:.55;margin-bottom:14px;}
+
+/* ===== ITEM CARD ===== */
+.item{display:flex;align-items:center;gap:14px;background:rgba(251,245,234,.05);
+  border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px;margin-bottom:11px;
+  transition:transform .25s,border-color .25s;}
+.item:hover{transform:translateY(-2px);border-color:rgba(194,160,107,.4);}
+.item .ic{width:60px;height:60px;border-radius:15px;background:linear-gradient(140deg,rgba(194,160,107,.22),rgba(182,93,60,.18));
+  display:grid;place-items:center;font-size:30px;flex-shrink:0;overflow:hidden;}
+.item .ic img{width:100%;height:100%;object-fit:cover;}
+.item .info{flex:1;min-width:0;}
+.item .nm{font-size:16.5px;font-weight:800;color:var(--cream);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.item .nm .badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:8px;background:var(--accent);color:#fff;}
+.item .en2{font-family:var(--script);font-style:italic;font-size:13px;color:var(--cream);opacity:.5;}
+.item .desc{font-size:12.5px;color:var(--cream);opacity:.62;line-height:1.7;margin-top:3px;}
+.item .price{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold);white-space:nowrap;}
+.item .price small{font-size:11px;font-family:var(--fn);font-weight:600;opacity:.7;}
+
+/* ===== FOOTER ===== */
+.foot{text-align:center;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);}
+.foot .social{display:flex;gap:14px;justify-content:center;margin-bottom:14px;}
+.foot .social a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;
+  font-size:19px;text-decoration:none;color:var(--gold);border:1px solid rgba(255,255,255,.1);transition:transform .2s;}
+.foot .social a:active{transform:scale(.9);}
+.foot .addr{font-size:13px;color:var(--cream);opacity:.7;line-height:2;}
+.foot .pb{font-size:11px;color:var(--muted);margin-top:18px;}
+.foot .pb a{color:var(--gold);text-decoration:none;}
+
+/* ===== THEME SWITCHER (للمالك — احذفه لو تبي) ===== */
+.themer{position:fixed;bottom:18px;left:18px;z-index:50;display:flex;gap:8px;background:rgba(0,0,0,.35);
+  backdrop-filter:blur(10px);padding:8px;border-radius:30px;border:1px solid rgba(255,255,255,.12);}
+.themer button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer;}
+.themer .t1{background:#B65D3C;} .themer .t2{background:#2E8B6B;} .themer .t3{background:#8a7bb5;} .themer .t4{background:#C25B72;}
+</style>
+</head>
+<body data-theme="">
+  <div class="wrap">
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="logo" id="logo">☕</div>
+      <h1 id="brandName">اسم مقهاك</h1>
+      <div class="tag" id="brandTag">Your Tagline Here</div>
+      <div class="meta" id="brandMeta"></div>
+    </header>
+
+    <!-- ===== TABS ===== -->
+    <nav class="tabs" id="tabs"></nav>
+
+    <!-- ===== MENU ===== -->
+    <main id="menu"></main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="foot">
+      <div class="social" id="social"></div>
+      <div class="addr" id="addr"></div>
+      <div class="pb">صُمّم بـ ❤️ · <a href="#" id="pbLink">قائمتك الرقمية</a></div>
+    </footer>
+  </div>
+
+  <!-- ===== THEME SWITCHER (اختياري) ===== -->
+  <div class="themer" title="غيّر الثيم">
+    <button class="t1" onclick="setTheme('')"></button>
+    <button class="t2" onclick="setTheme('emerald')"></button>
+    <button class="t3" onclick="setTheme('noir')"></button>
+    <button class="t4" onclick="setTheme('rose')"></button>
+  </div>
+
+<script>
+/* ============================================================
+   ▼▼▼  عدّل بياناتك من هنا فقط  ▼▼▼
+   ============================================================ */
+const MENU = {
+  brand: {
+    name: "اسم مقهاك",
+    tagline: "قهوة مختصة · حلويات طازجة",
+    logo: "☕",                       // إيموجي أو رابط صورة "https://..."
+    meta: ["مفتوح ٢٤/٧", "قهوة مختصة", "واي‑فاي مجاني"],
+    instagram: "https://instagram.com/",
+    whatsapp: "https://wa.me/9665XXXXXXXX",
+    maps: "https://maps.google.com/",
+    address: "الرياض · حي ____ · شارع ____"
+  },
+  categories: [
+    {
+      id: "hot", name: "قهوة ساخنة", en: "Hot Coffee", icon: "☕",
+      items: [
+        { name: "إسبريسو", en: "Espresso", price: 10, icon: "☕", desc: "جرعة مركّزة بطعم غني وكريمة ذهبية.", badge: "" },
+        { name: "سبانيش لاتيه", en: "Spanish Latte", price: 17, icon: "🥛", desc: "حليب مكثّف محلّى ولمسة قهوة — الأكثر طلباً.", badge: "مميز" },
+        { name: "كابتشينو", en: "Cappuccino", price: 14, icon: "☕", desc: "توازن مثالي ورغوة كثيفة ناعمة.", badge: "" },
+        { name: "في 60", en: "V60 Pour Over", price: 18, icon: "🫖", desc: "تقطير يدوي يبرز نكهات الحبة العطرية.", badge: "مختص" }
+      ]
+    },
+    {
+      id: "cold", name: "قهوة باردة", en: "Cold Coffee", icon: "🧊",
+      items: [
+        { name: "آيس لاتيه", en: "Iced Latte", price: 16, icon: "🧊", desc: "إسبريسو وحليب بارد فوق الثلج، منعش.", badge: "جديد" },
+        { name: "ماتشا لاتيه", en: "Matcha Latte", price: 19, icon: "🍵", desc: "ماتشا يابانية فاخرة مع حليب مخمّل.", badge: "" }
+      ]
+    },
+    {
+      id: "bakery", name: "المخبوزات", en: "Bakery", icon: "🥐",
+      items: [
+        { name: "كرواسون لوز", en: "Almond Croissant", price: 12, icon: "🥐", desc: "زبدة فرنسية وكريمة اللوز.", badge: "" },
+        { name: "كنافة دبي", en: "Dubai Kunafa", price: 14, icon: "🍫", desc: "كنافة وفستق وشوكولاتة — الترند الأشهر.", badge: "مميز" },
+        { name: "تشيز كيك", en: "Cheesecake", price: 18, icon: "🧀", desc: "قطعة كريمية غنية بطبقة بسكويت.", badge: "" }
+      ]
+    }
+  ],
+  theme: ""   // "" دافئ | "emerald" أخضر | "noir" أسود | "rose" وردي
+};
+/* ============================================================
+   ▲▲▲  لا تحتاج تعدّل شي تحت هذا السطر  ▲▲▲
+   ============================================================ */
+
+const $ = s => document.querySelector(s);
+function setTheme(t){ document.body.setAttribute('data-theme', t); try{localStorage.setItem('menuTheme',t);}catch(e){} }
+
+function render(){
+  const b = MENU.brand;
+  // brand
+  $('#brandName').textContent = b.name;
+  $('#brandTag').textContent = b.tagline;
+  const logo = $('#logo');
+  logo.innerHTML = (b.logo && b.logo.startsWith('http')) ? `<img src="${b.logo}" alt="">` : (b.logo || '☕');
+  $('#brandMeta').innerHTML = (b.meta||[]).map(m=>`<span>${m}</span>`).join('');
+  // social
+  let soc = '';
+  if(b.instagram) soc += `<a href="${b.instagram}" target="_blank" aria-label="instagram">📷</a>`;
+  if(b.whatsapp)  soc += `<a href="${b.whatsapp}" target="_blank" aria-label="whatsapp">💬</a>`;
+  if(b.maps)      soc += `<a href="${b.maps}" target="_blank" aria-label="maps">📍</a>`;
+  $('#social').innerHTML = soc;
+  $('#addr').textContent = b.address || '';
+  // theme
+  let saved=''; try{saved=localStorage.getItem('menuTheme')||'';}catch(e){}
+  document.body.setAttribute('data-theme', saved || MENU.theme || '');
+  // tabs
+  $('#tabs').innerHTML = MENU.categories.map((c,i)=>
+    `<div class="tab ${i===0?'on':''}" data-id="${c.id}" onclick="goCat('${c.id}',this)">${c.icon} ${c.name}</div>`).join('');
+  // sections
+  $('#menu').innerHTML = MENU.categories.map(c=>`
+    <section class="section" id="sec-${c.id}">
+      <h2>${c.icon} ${c.name}</h2>
+      <div class="en">${c.en||''}</div>
+      ${c.items.map(it=>`
+        <div class="item">
+          <div class="ic">${(it.icon&&it.icon.startsWith('http'))?`<img src="${it.icon}" alt="">`:(it.icon||'🍽️')}</div>
+          <div class="info">
+            <div class="nm">${it.name}${it.badge?`<span class="badge">${it.badge}</span>`:''}</div>
+            ${it.en?`<div class="en2">${it.en}</div>`:''}
+            ${it.desc?`<div class="desc">${it.desc}</div>`:''}
+          </div>
+          <div class="price">${it.price} <small>ر.س</small></div>
+        </div>`).join('')}
+    </section>`).join('');
+}
+function goCat(id, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  const sec = document.getElementById('sec-'+id);
+  if(sec){ const y = sec.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top:y, behavior:'smooth'}); }
+}
+render();
+</script>
+</body>
+</html>
